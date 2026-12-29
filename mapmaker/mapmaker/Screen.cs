@@ -1,7 +1,9 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
 using System.Text;
+using Newtonsoft.Json;
 
 namespace mapmaker
 {
@@ -13,61 +15,53 @@ namespace mapmaker
             InitaliseTiles();
         }
 
+        [JsonProperty("name")] public string Name { get; set; }
+
+        [JsonProperty("comment")] public string Comment { get; set; }
+
+        [JsonProperty("tiles")] public List<Tile> Tiles { get; private set; } = new List<Tile>();
+
+        public List<Rectangle> Rectangles { get; } = new List<Rectangle>();
+
         public void InitaliseTiles()
         {
-            for (int i = 0; i < 140; i++)
-            {
-                Tiles.Add(new Tile(4));
-            }
+            for (var i = 0; i < 140; i++) Tiles.Add(new Tile(4));
         }
 
         public string GetDataAsString(int count)
         {
-            StringBuilder sb = new StringBuilder();
-            for (int j = count; j < 14 + count; j++)
-            {
-                sb.Append(Tiles[j].TileNumber + ",");
-            }
+            var sb = new StringBuilder();
+            for (var j = count; j < 14 + count; j++) sb.Append(Tiles[j].TileNumber + ",");
             return sb.ToString();
         }
 
-        public string GetDataAsJsonString()
+        private List<object> BuildTiles()
         {
-            StringBuilder sb = new StringBuilder();
-            sb.Append("{ \"rectangleList\": [],");
-            sb.Append("\"tiles\": [ {");
-
-            //"tiles": [
-            //{
-            //    "_comment": "Upper Rocks",
-            //    "sx": 0,
-            //    "sy": 0,
-            //    "sw": 100,
-            //    "sh": 117,
-            //    "dx": 0,
-            //    "dy": 170,
-            //    "dw": 100,
-            //    "dh": 117
-            //},
-
-            for (int i = 0; i < Tiles.Count; i += 14)
-            {
-                for (int j = i; j < 14 + i; j++)
+            var tiles = Tiles
+                // not TileNumber != 4, which drops a real tile
+                .Where(t => t.BitmapTile != null)
+                .Select(t => (object)new
                 {
-                    // Ignore empty tiles
-                    if (Tiles[j].TileNumber != 4)
-                    {
-                        sb.Append(Tiles[j].TileNumber + ",");
-                    }
-                }
-            }
-            sb.Append("] }");
-            return sb.ToString();
+                    id = t.TileNumber,
+                    sx = t.SX, sy = t.SY, sw = t.SW, sh = t.SH,
+                    dx = t.DX, dy = t.DY, dw = t.DW, dh = t.DH
+                })
+                .ToList();
+
+            if (tiles.Count == 0) tiles.Add(new { });
+            return tiles;
         }
 
-
-
-        [JsonIgnore]
-        public List<Tile> Tiles { get; private set; } = new List<Tile>();
+        public object ToJsonObject(int index)
+        {
+            return new
+            {
+                name = $"AboveMoonScreen{index}",
+                comment = Comment,
+                rectangleList = Rectangles.Select(r => new { x = r.X, y = r.Y, w = r.Width, h = r.Height }),
+                enemies = new[] { new { } },
+                tiles = BuildTiles()
+            };
+        }
     }
 }
