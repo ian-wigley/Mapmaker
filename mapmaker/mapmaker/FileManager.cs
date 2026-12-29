@@ -61,6 +61,7 @@ namespace mapmaker
                 {
                     var screen = m_screens[i];
                     screen.Comment = data[i].Comment;
+                    screen.Name = data[i].Name;
                     screen.ScreenCounter = data[i].ScreenCounter;
                     screen.Tiles.Clear();
                     screen.InitaliseTiles();
