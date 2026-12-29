@@ -1,7 +1,7 @@
 [
     {
         "rectangleList": [],
-		"enemies": [],
+        "enemies": [],
         "name": "AboveMoonScreen0",
         "comment": "sx, sy.. start x, y : dx, dy.. => destination x, y ..",
         "tiles": [
@@ -2549,7 +2549,7 @@
                 "dw": 100,
                 "dh": 117
             },
-			{
+            {
                 "_comment": "Hole 2",
                 "sx": 0,
                 "sy": 300,
@@ -2566,7 +2566,7 @@
         "rectangleList": [],
         "name": "AboveMoonScreen14",
         "tiles": [
-			{
+            {
                 "_comment": "Upper Rocks",
                 "sx": 0,
                 "sy": 0,
@@ -2739,13 +2739,13 @@
                 "dw": 100,
                 "dh": 117
             }
-		]
+        ]
     },
-	{
+    {
         "rectangleList": [],
         "name": "AboveMoonScreen15",
         "tiles": [
-			{
+            {
                 "_comment": "Upper Rocks",
                 "sx": 0,
                 "sy": 0,
@@ -2918,6 +2918,6 @@
                 "dw": 100,
                 "dh": 117
             }
-		]
-	}
+        ]
+    }
 ]
