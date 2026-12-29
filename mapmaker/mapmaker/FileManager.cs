@@ -128,7 +128,6 @@ namespace mapmaker
             return bmp;
         }
         
-        
         private void ConvertToTiles(string wordLine, ref int y, ref int levelNumber, ref int counterOfTilesPerLevel)
         {
             var x = 0;
@@ -273,7 +272,7 @@ namespace mapmaker
 
         private class Box
         {
-//            public int X, Y, W, H;
+            //public int X, Y, W, H;
             public int left;
             public int top;
             public int right;
@@ -289,6 +288,7 @@ namespace mapmaker
         private class ScreenData
         {
             public string Comment;
+            public string Name;
             public List<Box> RectangleList;
             public List<TileData> Tiles;
             public int ScreenCounter;
