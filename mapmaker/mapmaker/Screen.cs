@@ -21,8 +21,13 @@ namespace mapmaker
 
         [JsonProperty("tiles")] public List<Tile> Tiles { get; private set; } = new List<Tile>();
 
+        [JsonProperty("rectangleList")] public List<Rectangle> RectangleList { get; set; } = new List<Rectangle>();
+        [JsonProperty("edibleWall")] public List<Rectangle> EdibleWall { get; set;} = new List<Rectangle>();
+        [JsonProperty("screenCounter")] public int ScreenCounter { get; set; } = 0;
+        
         public List<Rectangle> Rectangles { get; } = new List<Rectangle>();
-
+       
+        
         public void InitaliseTiles()
         {
             for (var i = 0; i < 140; i++) Tiles.Add(new Tile(4));
