@@ -139,7 +139,7 @@ namespace mapmaker
 
             for (var i = 0; i < m_noOfScreens; i++)
             {
-                m_screens.Add(new Screen());
+                m_screens.Add(new Screen(i));
                 screenNumbers.Items.Add(i);
                 screenNumbers.Text = @"0";
             }
@@ -190,7 +190,7 @@ namespace mapmaker
 
 
             if (!m_drawRectangles) return;
-            foreach (var r in m_screens[m_level].Rectangles)
+            foreach (var r in m_screens[m_level].RectangleList)//Rectangles)
                 e.Graphics.DrawRectangle(Pens.Red, r);
 
             if (!dragging) return;
@@ -210,7 +210,8 @@ namespace mapmaker
                 // right-click deletes a box
                 if (e.Button == MouseButtons.Right)
                 {
-                    m_screens[m_level].Rectangles.RemoveAll(r => r.Contains(e.Location));
+                    // m_screens[m_level].Rectangles.RemoveAll(r => r.Contains(e.Location));
+                    m_screens[m_level].RectangleList.RemoveAll(r => r.Contains(e.Location));
                     Invalidate();
                 }
                 else if (e.Button == MouseButtons.Left)
@@ -239,7 +240,8 @@ namespace mapmaker
                 dragging = false;
 
                 var snapped = Snap(dragRect);
-                if (!snapped.IsEmpty) m_screens[m_level].Rectangles.Add(snapped);
+                //if (!snapped.IsEmpty) m_screens[m_level].Rectangles.Add(snapped);
+                if (!snapped.IsEmpty) m_screens[m_level].RectangleList.Add(snapped);
                 Invalidate();
             }
             else
@@ -436,7 +438,6 @@ namespace mapmaker
         private void radioButton1_CheckedChanged(object sender, EventArgs e)
         {
             m_platforms = true;
-
             foreach (var button in m_levelButton) button.Visible = true;
             Invalidate();
         }
@@ -472,14 +473,13 @@ namespace mapmaker
             {
                 m_level--;
                 label8.Text = m_level.ToString();
+                label8.Text = m_level.ToString();
+                ScreenName.Text = m_screens[m_level].Name;
                 Invalidate();
                 return;
             }
-
             if (m_level != 0) return;
             m_level = m_noOfScreens - 1;
-            label8.Text = m_level.ToString();
-            ScreenName.Text = m_screens[m_level].Name;
             Invalidate();
         }
 
