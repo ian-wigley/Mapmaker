@@ -12,9 +12,10 @@ namespace mapmaker
             TileNumber = tileNumber;
         }
 
-        [JsonIgnore] public Bitmap BitmapTile { get; set; }
-
+        [JsonIgnore]
         public int TileNumber { get; set; }
+        
+        [JsonIgnore] public Bitmap BitmapTile { get; set; }
 
         [JsonProperty("_comment")] public string Comment { get; set; }
 
