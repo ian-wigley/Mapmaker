@@ -63,12 +63,16 @@ namespace mapmaker
                     screen.Comment = data[i].Comment;
                     screen.Name = data[i].Name;
                     screen.ScreenCounter = data[i].ScreenCounter;
+                    screen.EdibleWall = data[i].EdibleWall;
+                    screen.Enemies = data[i].Enemies;
                     screen.Tiles.Clear();
                     screen.InitaliseTiles();
-                    screen.Rectangles.Clear();
+                    //screen.Rectangles.Clear();
+                    screen.RectangleList.Clear();
 
                     foreach (var b in data[i].RectangleList.Where(b => b.right > 0))
-                        screen.Rectangles.Add(new Rectangle(b.left, b.top, b.right, b.bottom));
+                        //screen.Rectangles.Add(new Rectangle(b.left, b.top, b.right, b.bottom));
+                        screen.RectangleList.Add(new Rectangle(b.left, b.top, b.right, b.bottom));
                     
                     // foreach (var b in data[i].RectangleList.Where(b => b.W > 0))
                     //     screen.Rectangles.Add(new Rectangle(b.X, b.Y, b.W, b.H));
@@ -236,28 +240,6 @@ namespace mapmaker
             }
         }
 
-
-        //  [ {
-        //      "rectangleList": [],
-        //"enemies": [],
-        //      "name": "AboveMoonScreen0",
-        //      "comment": "sx, sy.. start x, y : dx, dy.. => destination x, y ..",
-        //      "tiles": [
-        //          {
-        //              "_comment": "Upper Rocks",
-        //              "sx": 0,
-        //              "sy": 0,
-        //              "sw": 100,
-        //              "sh": 117,
-        //              "dx": 0,
-        //              "dy": 170,
-        //              "dw": 100,
-        //              "dh": 117
-        //          }
-        //        ]
-        //      }
-        //    ]
-
         public void ExportJsonFile(string fileName)
         {
             try
@@ -273,27 +255,51 @@ namespace mapmaker
 
         private class Box
         {
-            //public int X, Y, W, H;
             public int left;
             public int top;
             public int right;
             public int bottom;
         }
 
+        public class EdibleWallData
+        {
+            public int left;
+            public int top;
+            public int right;
+            public int bottom;
+            public int [] tileIds;
+            public int otherScreen;
+            public int [] otherTiles; 
+        }
+
+        public class EnemyData
+        {
+            public string name;
+            public int x;
+            public int y;
+            public int speed;
+        }
+ 
         private class TileData
         {
             public int? Id;
-            public int SX, SY, SW, SH, DX, DY;
+            public int SX;
+            public int SY;
+            public int SW;
+            public int SH;
+            public int DX;
+            public int DY;
         }
 
         private class ScreenData
         {
-            public string Comment;
             public string Name;
+            public string Comment;
+            public int ScreenCounter;
             public List<Box> RectangleList;
             public List<TileData> Tiles;
-            public int ScreenCounter;
-            public List<Box> EdibleWall;
+            public List<EdibleWallData> EdibleWall;
+            public List<EnemyData> Enemies;
         }
     }
 }
