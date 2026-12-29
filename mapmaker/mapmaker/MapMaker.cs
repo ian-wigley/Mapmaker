@@ -468,10 +468,6 @@ namespace mapmaker
 
         private void LevelDown(object sender, EventArgs e)
         {
-            //mLevel = (mLevel - 1) % 255;
-            //label8.Text = mLevel.ToString();
-            //Invalidate();
-
             if (m_level > 0)
             {
                 m_level--;
