@@ -10,7 +10,7 @@
         <AppDesignerFolder>Properties</AppDesignerFolder>
         <RootNamespace>mapmaker</RootNamespace>
         <AssemblyName>mapmaker</AssemblyName>
-        <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+        <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
         <FileAlignment>512</FileAlignment>
         <ManifestCertificateThumbprint>4117028C432F77423BD7342FC2AFD2B0075D70AE</ManifestCertificateThumbprint>
         <ManifestKeyFile>mapmaker_TemporaryKey.pfx</ManifestKeyFile>
@@ -80,10 +80,6 @@
     </ItemGroup>
     <ItemGroup>
         <Compile Include="FileManager.cs"/>
-        <Compile Include="JsonMapModels.cs"/>
-        <Compile Include="JsonViewerForm.cs">
-            <SubType>Form</SubType>
-        </Compile>
         <Compile Include="Screen.cs"/>
         <Compile Include="MapMaker.cs">
             <SubType>Form</SubType>
@@ -152,12 +148,12 @@
         </BootstrapperPackage>
     </ItemGroup>
     <ItemGroup>
+        <Content Include="assets\LeftArow.PNG" />
+        <Content Include="assets\RightArow.PNG" />
+        <Content Include="levels\EXAMPLE-LEVELS.json" />
         <Content Include="levels\levels - Master.json"/>
         <Content Include="levels\levels.txt"/>
         <Content Include="levels\test_level.json" />
-    </ItemGroup>
-    <ItemGroup>
-        <Folder Include="assets\"/>
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
     <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
