@@ -1,11 +1,14 @@
-﻿namespace mapmaker
+﻿using System.ComponentModel;
+using System.Windows.Forms;
+
+namespace mapmaker
 {
     partial class MapMaker
     {
         /// <summary>
         /// Required designer variable.
         /// </summary>
-        private System.ComponentModel.IContainer components = null;
+        private IContainer components = null;
 
         /// <summary>
         /// Clean up any resources being used.
@@ -53,8 +56,10 @@
             this.label8 = new System.Windows.Forms.Label();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.RectangleDrawing = new System.Windows.Forms.RadioButton();
             this.radioButton2 = new System.Windows.Forms.RadioButton();
             this.radioButton1 = new System.Windows.Forms.RadioButton();
+            this.ScreenName = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -299,20 +304,33 @@
             // 
             // groupBox3
             // 
+            this.groupBox3.Controls.Add(this.RectangleDrawing);
             this.groupBox3.Controls.Add(this.radioButton2);
             this.groupBox3.Controls.Add(this.radioButton1);
             this.groupBox3.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.groupBox3.Location = new System.Drawing.Point(820, 348);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(156, 69);
+            this.groupBox3.Size = new System.Drawing.Size(156, 86);
             this.groupBox3.TabIndex = 10;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Graphics";
             // 
+            // RectangleDrawing
+            // 
+            this.RectangleDrawing.AutoSize = true;
+            this.RectangleDrawing.Location = new System.Drawing.Point(6, 43);
+            this.RectangleDrawing.Name = "RectangleDrawing";
+            this.RectangleDrawing.Size = new System.Drawing.Size(116, 17);
+            this.RectangleDrawing.TabIndex = 2;
+            this.RectangleDrawing.TabStop = true;
+            this.RectangleDrawing.Text = "Rectangle Drawing";
+            this.RectangleDrawing.UseVisualStyleBackColor = true;
+            this.RectangleDrawing.CheckedChanged += new System.EventHandler(this.RectangleDrawing_CheckedChanged);
+            // 
             // radioButton2
             // 
             this.radioButton2.AutoSize = true;
-            this.radioButton2.Location = new System.Drawing.Point(7, 44);
+            this.radioButton2.Location = new System.Drawing.Point(7, 66);
             this.radioButton2.Name = "radioButton2";
             this.radioButton2.Size = new System.Drawing.Size(83, 17);
             this.radioButton2.TabIndex = 1;
@@ -333,6 +351,15 @@
             this.radioButton1.UseVisualStyleBackColor = true;
             this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
             // 
+            // ScreenName
+            // 
+            this.ScreenName.AutoSize = true;
+            this.ScreenName.BackColor = System.Drawing.SystemColors.Menu;
+            this.ScreenName.Location = new System.Drawing.Point(355, 6);
+            this.ScreenName.Name = "ScreenName";
+            this.ScreenName.Size = new System.Drawing.Size(0, 13);
+            this.ScreenName.TabIndex = 24;
+            // 
             // MapMaker
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -340,6 +367,7 @@
             this.BackColor = System.Drawing.SystemColors.MenuText;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.ClientSize = new System.Drawing.Size(1184, 722);
+            this.Controls.Add(this.ScreenName);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.groupBox2);
@@ -368,32 +396,34 @@
 
         #endregion
 
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.MenuStrip menuStrip1;
-        private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem aboutToolStripMenuItem;
-        private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.Button ScreensDown;
-        private System.Windows.Forms.ToolStripMenuItem NewMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem OpenMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem SaveMenuItem;
-        private System.Windows.Forms.Button ScreensUp;
-        private System.Windows.Forms.StatusStrip statusStrip1;
-        private System.Windows.Forms.Button LevelButton;
-        private System.Windows.Forms.ComboBox screenNumbers;
-        private System.Windows.Forms.ToolStripMenuItem ClearMenuItem;
-        private System.Windows.Forms.GroupBox groupBox3;
-        private System.Windows.Forms.RadioButton radioButton2;
-        private System.Windows.Forms.RadioButton radioButton1;
-        private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
+        private Label label1;
+        private Label label2;
+        private Label label3;
+        private Label label4;
+        private MenuStrip menuStrip1;
+        private GroupBox groupBox1;
+        private ToolStripMenuItem fileToolStripMenuItem;
+        private ToolStripMenuItem aboutToolStripMenuItem;
+        private GroupBox groupBox2;
+        private Label label5;
+        private Label label6;
+        private Label label7;
+        private Label label8;
+        private Button ScreensDown;
+        private ToolStripMenuItem NewMenuItem;
+        private ToolStripMenuItem OpenMenuItem;
+        private ToolStripMenuItem SaveMenuItem;
+        private Button ScreensUp;
+        private StatusStrip statusStrip1;
+        private Button LevelButton;
+        private ComboBox screenNumbers;
+        private ToolStripMenuItem ClearMenuItem;
+        private GroupBox groupBox3;
+        private RadioButton radioButton2;
+        private RadioButton radioButton1;
+        private ToolStripMenuItem exitToolStripMenuItem;
+        private RadioButton RectangleDrawing;
+        private Label ScreenName;
     }
 }
 
