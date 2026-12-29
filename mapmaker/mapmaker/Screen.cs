@@ -10,23 +10,19 @@ namespace mapmaker
     [Serializable]
     public class Screen
     {
-        public Screen()
+        public Screen(int count)
         {
+            ScreenCounter = count;
             InitaliseTiles();
         }
 
-        [JsonProperty("name")] public string Name { get; set; }
-
-        [JsonProperty("comment")] public string Comment { get; set; }
-
+        [JsonProperty("name")] public string Name { get; set; } = "";
+        [JsonProperty("comment")] public string Comment { get; set; } = "";
+        [JsonProperty("screenCounter")] public int ScreenCounter { get; set; }
         [JsonProperty("tiles")] public List<Tile> Tiles { get; private set; } = new List<Tile>();
-
         [JsonProperty("rectangleList")] public List<Rectangle> RectangleList { get; set; } = new List<Rectangle>();
-        [JsonProperty("edibleWall")] public List<Rectangle> EdibleWall { get; set;} = new List<Rectangle>();
-        [JsonProperty("screenCounter")] public int ScreenCounter { get; set; } = 0;
-        
-        public List<Rectangle> Rectangles { get; } = new List<Rectangle>();
-       
+        [JsonProperty("edibleWall")] public List<FileManager.EdibleWallData> EdibleWall { get; set;} = new List<FileManager.EdibleWallData>();
+        [JsonProperty("enemies")] public List<FileManager.EnemyData> Enemies { get; set; } = new List<FileManager.EnemyData>();
         
         public void InitaliseTiles()
         {
@@ -47,7 +43,6 @@ namespace mapmaker
                 .Where(t => t.BitmapTile != null)
                 .Select(t => (object)new
                 {
-                    id = t.TileNumber,
                     sx = t.SX, sy = t.SY, sw = t.SW, sh = t.SH,
                     dx = t.DX, dy = t.DY, dw = t.DW, dh = t.DH
                 })
@@ -61,10 +56,14 @@ namespace mapmaker
         {
             return new
             {
-                name = $"AboveMoonScreen{index}",
+                //name = $"AboveMoonScreen{index}",
+                name = Name,
                 comment = Comment,
-                rectangleList = Rectangles.Select(r => new { x = r.X, y = r.Y, w = r.Width, h = r.Height }),
-                enemies = new[] { new { } },
+                screenCounter = ScreenCounter,
+                rectangleList = RectangleList.Select(r => new { left = r.X, top = r.Y, right = r.Width, bottom = r.Height }),
+                //enemies = new[] { new { } },
+                enemies = Enemies,
+                edibleWall = EdibleWall,
                 tiles = BuildTiles()
             };
         }
