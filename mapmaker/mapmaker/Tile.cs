@@ -1,6 +1,6 @@
-﻿using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Drawing;
+using Newtonsoft.Json;
 
 namespace mapmaker
 {
@@ -12,22 +12,26 @@ namespace mapmaker
             TileNumber = tileNumber;
         }
 
-        //[JsonConstructor]
-        //public Tile(Bitmap bitmap, int X, int Y, int tileNumber)
-        //{
-        //    BitmapTile = bitmap;
-        //    XStart = X;
-        //    YStart = Y;
-        //    TileNumber = tileNumber;
-        //}
-
-        [JsonIgnore]
-        public Bitmap BitmapTile { get; set; }
-
-        public int DX { get; set; }
-
-        public int DY { get; set; }
+        [JsonIgnore] public Bitmap BitmapTile { get; set; }
 
         public int TileNumber { get; set; }
+
+        [JsonProperty("_comment")] public string Comment { get; set; }
+
+        [JsonProperty("sx")] public int SX { get; set; }
+
+        [JsonProperty("sy")] public int SY { get; set; }
+
+        [JsonProperty("sw")] public int SW { get; set; }
+
+        [JsonProperty("sh")] public int SH { get; set; }
+
+        [JsonProperty("dx")] public int DX { get; set; }
+
+        [JsonProperty("dy")] public int DY { get; set; }
+
+        [JsonProperty("dw")] public int DW { get; set; }
+
+        [JsonProperty("dh")] public int DH { get; set; }
     }
 }
