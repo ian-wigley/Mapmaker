@@ -46,6 +46,8 @@ namespace mapmaker
             this.aboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.ScreenNameLabel = new System.Windows.Forms.Label();
+            this.ScreenName = new System.Windows.Forms.Label();
             this.LevelButton = new System.Windows.Forms.Button();
             this.screenNumbers = new System.Windows.Forms.ComboBox();
             this.ScreensUp = new System.Windows.Forms.Button();
@@ -59,8 +61,13 @@ namespace mapmaker
             this.RectangleDrawing = new System.Windows.Forms.RadioButton();
             this.radioButton2 = new System.Windows.Forms.RadioButton();
             this.radioButton1 = new System.Windows.Forms.RadioButton();
-            this.ScreenName = new System.Windows.Forms.Label();
-            this.ScreenNameLabel = new System.Windows.Forms.Label();
+            this.EditScreenNameButton = new System.Windows.Forms.Button();
+            this.EdibleWallLable = new System.Windows.Forms.Label();
+            this.EdibleWallQuantityLable = new System.Windows.Forms.Label();
+            this.RectangleListLabel = new System.Windows.Forms.Label();
+            this.RectangleListQuantityLabel = new System.Windows.Forms.Label();
+            this.TilesLabel = new System.Windows.Forms.Label();
+            this.TileQuantityLabel = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -135,35 +142,35 @@ namespace mapmaker
             // NewMenuItem
             // 
             this.NewMenuItem.Name = "NewMenuItem";
-            this.NewMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.NewMenuItem.Size = new System.Drawing.Size(103, 22);
             this.NewMenuItem.Text = "New";
             this.NewMenuItem.Click += new System.EventHandler(this.NewMenuItem_Click);
             // 
             // ClearMenuItem
             // 
             this.ClearMenuItem.Name = "ClearMenuItem";
-            this.ClearMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.ClearMenuItem.Size = new System.Drawing.Size(103, 22);
             this.ClearMenuItem.Text = "Close";
             this.ClearMenuItem.Click += new System.EventHandler(this.ClearMenuItem_Click);
             // 
             // OpenMenuItem
             // 
             this.OpenMenuItem.Name = "OpenMenuItem";
-            this.OpenMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.OpenMenuItem.Size = new System.Drawing.Size(103, 22);
             this.OpenMenuItem.Text = "Open";
             this.OpenMenuItem.Click += new System.EventHandler(this.OpenMenuItem_Click);
             // 
             // SaveMenuItem
             // 
             this.SaveMenuItem.Name = "SaveMenuItem";
-            this.SaveMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.SaveMenuItem.Size = new System.Drawing.Size(103, 22);
             this.SaveMenuItem.Text = "Save";
             this.SaveMenuItem.Click += new System.EventHandler(this.SaveMenuItem_Click);
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(103, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click_1);
             // 
@@ -188,6 +195,13 @@ namespace mapmaker
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.TilesLabel);
+            this.groupBox2.Controls.Add(this.TileQuantityLabel);
+            this.groupBox2.Controls.Add(this.RectangleListLabel);
+            this.groupBox2.Controls.Add(this.RectangleListQuantityLabel);
+            this.groupBox2.Controls.Add(this.EdibleWallLable);
+            this.groupBox2.Controls.Add(this.EdibleWallQuantityLable);
+            this.groupBox2.Controls.Add(this.EditScreenNameButton);
             this.groupBox2.Controls.Add(this.ScreenNameLabel);
             this.groupBox2.Controls.Add(this.ScreenName);
             this.groupBox2.Controls.Add(this.LevelButton);
@@ -206,11 +220,31 @@ namespace mapmaker
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Screen";
             // 
+            // ScreenNameLabel
+            // 
+            this.ScreenNameLabel.AutoSize = true;
+            this.ScreenNameLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.ScreenNameLabel.Location = new System.Drawing.Point(5, 95);
+            this.ScreenNameLabel.Name = "ScreenNameLabel";
+            this.ScreenNameLabel.Size = new System.Drawing.Size(72, 13);
+            this.ScreenNameLabel.TabIndex = 25;
+            this.ScreenNameLabel.Text = "Screen Name";
+            // 
+            // ScreenName
+            // 
+            this.ScreenName.AutoSize = true;
+            this.ScreenName.BackColor = System.Drawing.SystemColors.MenuText;
+            this.ScreenName.Location = new System.Drawing.Point(78, 96);
+            this.ScreenName.Name = "ScreenName";
+            this.ScreenName.Size = new System.Drawing.Size(13, 13);
+            this.ScreenName.TabIndex = 24;
+            this.ScreenName.Text = "..";
+            // 
             // LevelButton
             // 
             this.LevelButton.BackColor = System.Drawing.SystemColors.HighlightText;
             this.LevelButton.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.LevelButton.Location = new System.Drawing.Point(58, 50);
+            this.LevelButton.Location = new System.Drawing.Point(58, 12);
             this.LevelButton.Name = "LevelButton";
             this.LevelButton.Size = new System.Drawing.Size(53, 24);
             this.LevelButton.TabIndex = 9;
@@ -221,7 +255,7 @@ namespace mapmaker
             // screenNumbers
             // 
             this.screenNumbers.FormattingEnabled = true;
-            this.screenNumbers.Location = new System.Drawing.Point(8, 52);
+            this.screenNumbers.Location = new System.Drawing.Point(8, 14);
             this.screenNumbers.Name = "screenNumbers";
             this.screenNumbers.Size = new System.Drawing.Size(42, 21);
             this.screenNumbers.TabIndex = 8;
@@ -233,7 +267,7 @@ namespace mapmaker
             this.ScreensUp.FlatAppearance.BorderSize = 0;
             this.ScreensUp.ForeColor = System.Drawing.SystemColors.ActiveCaption;
             this.ScreensUp.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.ScreensUp.Location = new System.Drawing.Point(48, 80);
+            this.ScreensUp.Location = new System.Drawing.Point(48, 42);
             this.ScreensUp.Name = "ScreensUp";
             this.ScreensUp.Size = new System.Drawing.Size(34, 33);
             this.ScreensUp.TabIndex = 7;
@@ -247,7 +281,7 @@ namespace mapmaker
             this.ScreensDown.FlatAppearance.BorderSize = 0;
             this.ScreensDown.ForeColor = System.Drawing.SystemColors.ControlLight;
             this.ScreensDown.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.ScreensDown.Location = new System.Drawing.Point(8, 80);
+            this.ScreensDown.Location = new System.Drawing.Point(8, 42);
             this.ScreensDown.Margin = new System.Windows.Forms.Padding(1);
             this.ScreensDown.Name = "ScreensDown";
             this.ScreensDown.Size = new System.Drawing.Size(34, 33);
@@ -260,7 +294,7 @@ namespace mapmaker
             this.label5.AutoSize = true;
             this.label5.BackColor = System.Drawing.SystemColors.MenuText;
             this.label5.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.label5.Location = new System.Drawing.Point(63, 119);
+            this.label5.Location = new System.Drawing.Point(64, 213);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(13, 13);
             this.label5.TabIndex = 5;
@@ -270,7 +304,7 @@ namespace mapmaker
             // 
             this.label6.AutoSize = true;
             this.label6.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label6.Location = new System.Drawing.Point(6, 16);
+            this.label6.Location = new System.Drawing.Point(5, 81);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(58, 13);
             this.label6.TabIndex = 2;
@@ -281,7 +315,7 @@ namespace mapmaker
             this.label7.AutoSize = true;
             this.label7.BackColor = System.Drawing.SystemColors.MenuText;
             this.label7.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label7.Location = new System.Drawing.Point(4, 118);
+            this.label7.Location = new System.Drawing.Point(5, 212);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(58, 13);
             this.label7.TabIndex = 4;
@@ -291,7 +325,7 @@ namespace mapmaker
             // 
             this.label8.AutoSize = true;
             this.label8.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label8.Location = new System.Drawing.Point(70, 16);
+            this.label8.Location = new System.Drawing.Point(70, 80);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(13, 13);
             this.label8.TabIndex = 3;
@@ -354,25 +388,76 @@ namespace mapmaker
             this.radioButton1.UseVisualStyleBackColor = true;
             this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
             // 
-            // ScreenName
+            // EditScreenNameButton
             // 
-            this.ScreenName.AutoSize = true;
-            this.ScreenName.BackColor = System.Drawing.SystemColors.MenuText;
-            this.ScreenName.Location = new System.Drawing.Point(78, 32);
-            this.ScreenName.Name = "ScreenName";
-            this.ScreenName.Size = new System.Drawing.Size(13, 13);
-            this.ScreenName.TabIndex = 24;
-            this.ScreenName.Text = "..";
+            this.EditScreenNameButton.BackColor = System.Drawing.SystemColors.HighlightText;
+            this.EditScreenNameButton.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.EditScreenNameButton.Location = new System.Drawing.Point(221, 90);
+            this.EditScreenNameButton.Name = "EditScreenNameButton";
+            this.EditScreenNameButton.Size = new System.Drawing.Size(53, 24);
+            this.EditScreenNameButton.TabIndex = 26;
+            this.EditScreenNameButton.Text = "Edit";
+            this.EditScreenNameButton.UseVisualStyleBackColor = false;
             // 
-            // ScreenNameLabel
+            // EdibleWallLable
             // 
-            this.ScreenNameLabel.AutoSize = true;
-            this.ScreenNameLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ScreenNameLabel.Location = new System.Drawing.Point(6, 32);
-            this.ScreenNameLabel.Name = "ScreenNameLabel";
-            this.ScreenNameLabel.Size = new System.Drawing.Size(72, 13);
-            this.ScreenNameLabel.TabIndex = 25;
-            this.ScreenNameLabel.Text = "Screen Name";
+            this.EdibleWallLable.AutoSize = true;
+            this.EdibleWallLable.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.EdibleWallLable.Location = new System.Drawing.Point(5, 110);
+            this.EdibleWallLable.Name = "EdibleWallLable";
+            this.EdibleWallLable.Size = new System.Drawing.Size(65, 13);
+            this.EdibleWallLable.TabIndex = 28;
+            this.EdibleWallLable.Text = "Edible Walls";
+            // 
+            // EdibleWallQuantityLable
+            // 
+            this.EdibleWallQuantityLable.AutoSize = true;
+            this.EdibleWallQuantityLable.BackColor = System.Drawing.SystemColors.MenuText;
+            this.EdibleWallQuantityLable.Location = new System.Drawing.Point(77, 110);
+            this.EdibleWallQuantityLable.Name = "EdibleWallQuantityLable";
+            this.EdibleWallQuantityLable.Size = new System.Drawing.Size(13, 13);
+            this.EdibleWallQuantityLable.TabIndex = 27;
+            this.EdibleWallQuantityLable.Text = "..";
+            // 
+            // RectangleListLabel
+            // 
+            this.RectangleListLabel.AutoSize = true;
+            this.RectangleListLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.RectangleListLabel.Location = new System.Drawing.Point(5, 123);
+            this.RectangleListLabel.Name = "RectangleListLabel";
+            this.RectangleListLabel.Size = new System.Drawing.Size(75, 13);
+            this.RectangleListLabel.TabIndex = 30;
+            this.RectangleListLabel.Text = "Rectangle List";
+            // 
+            // RectangleListQuantityLabel
+            // 
+            this.RectangleListQuantityLabel.AutoSize = true;
+            this.RectangleListQuantityLabel.BackColor = System.Drawing.SystemColors.MenuText;
+            this.RectangleListQuantityLabel.Location = new System.Drawing.Point(78, 123);
+            this.RectangleListQuantityLabel.Name = "RectangleListQuantityLabel";
+            this.RectangleListQuantityLabel.Size = new System.Drawing.Size(13, 13);
+            this.RectangleListQuantityLabel.TabIndex = 29;
+            this.RectangleListQuantityLabel.Text = "..";
+            // 
+            // TilesLabel
+            // 
+            this.TilesLabel.AutoSize = true;
+            this.TilesLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.TilesLabel.Location = new System.Drawing.Point(5, 137);
+            this.TilesLabel.Name = "TilesLabel";
+            this.TilesLabel.Size = new System.Drawing.Size(29, 13);
+            this.TilesLabel.TabIndex = 32;
+            this.TilesLabel.Text = "Tiles";
+            // 
+            // TileQuantityLabel
+            // 
+            this.TileQuantityLabel.AutoSize = true;
+            this.TileQuantityLabel.BackColor = System.Drawing.SystemColors.MenuText;
+            this.TileQuantityLabel.Location = new System.Drawing.Point(79, 137);
+            this.TileQuantityLabel.Name = "TileQuantityLabel";
+            this.TileQuantityLabel.Size = new System.Drawing.Size(13, 13);
+            this.TileQuantityLabel.TabIndex = 31;
+            this.TileQuantityLabel.Text = "..";
             // 
             // MapMaker
             // 
@@ -438,6 +523,13 @@ namespace mapmaker
         private RadioButton RectangleDrawing;
         private Label ScreenName;
         private Label ScreenNameLabel;
+        private Label EdibleWallLable;
+        private Label EdibleWallQuantityLable;
+        private Button EditScreenNameButton;
+        private Label RectangleListLabel;
+        private Label RectangleListQuantityLabel;
+        private Label TilesLabel;
+        private Label TileQuantityLabel;
     }
 }
 
