@@ -87,6 +87,8 @@ namespace mapmaker
                         tile.SH = d.SH;
                         tile.DX = d.DX;
                         tile.DY = d.DY;
+                        tile.DW = d.DW;
+                        tile.DH = d.DH;
                         tile.TileNumber = d.Id ?? d.SY / mTileHeight * m_numOfEditorButtons + d.SX / mTileWidth;
 
                         var sheet = tile.TileNumber >= 80 ? m_enemyBitmap : m_standardLevelTiles;
@@ -287,6 +289,8 @@ namespace mapmaker
             public int SH;
             public int DX;
             public int DY;
+            public int DW;
+            public int DH;
         }
 
         private class ScreenData
