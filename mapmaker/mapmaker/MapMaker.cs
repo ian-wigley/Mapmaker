@@ -185,7 +185,7 @@ namespace mapmaker
 
             if (m_areMoving) e.Graphics.DrawImage(m_cloneBitmap, m_screenshotStartX, m_screenshotStartY);
 
-            label8.Text = m_level.ToString();
+            LevelLabel.Text = m_level.ToString();
             label5.Text = m_gridSquareNumber.ToString();
 
 
@@ -351,7 +351,6 @@ namespace mapmaker
             else
             {
                 // TODO check the below
-
                 // If the button pressed is less than the number of enemies then make
                 // it addable to the map.
                 if (tagNumber >= 9) return;
@@ -416,7 +415,6 @@ namespace mapmaker
         private void LevelButton_Click(object sender, EventArgs e)
         {
             m_level = int.Parse(screenNumbers.SelectedItem.ToString());
-            //label8.Text = m_level.ToString();
             UpdateScreenInformation();
             Invalidate();
         }
@@ -527,12 +525,16 @@ namespace mapmaker
 
         private void UpdateScreenInformation()
         {
-            label8.Text = m_level.ToString();
+            LevelLabel.Text = m_level.ToString();
             EdibleWallQuantityLable.Text = m_screens[m_level].EdibleWall.Count.ToString();
             RectangleListQuantityLabel.Text = m_screens[m_level].RectangleList.Count.ToString();
             ScreenName.Text = m_screens[m_level].Name;
             TileQuantityLabel.Text = m_screens[m_level].Tiles.Count.ToString();
         }
 
+        private void EditScreenNameButton_Click(object sender, EventArgs e)
+        {
+            // TODO - complete implementation
+        }
     }
 }
