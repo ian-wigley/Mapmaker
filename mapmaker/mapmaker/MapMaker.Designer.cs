@@ -60,6 +60,7 @@ namespace mapmaker
             this.radioButton2 = new System.Windows.Forms.RadioButton();
             this.radioButton1 = new System.Windows.Forms.RadioButton();
             this.ScreenName = new System.Windows.Forms.Label();
+            this.ScreenNameLabel = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -134,35 +135,35 @@ namespace mapmaker
             // NewMenuItem
             // 
             this.NewMenuItem.Name = "NewMenuItem";
-            this.NewMenuItem.Size = new System.Drawing.Size(103, 22);
+            this.NewMenuItem.Size = new System.Drawing.Size(180, 22);
             this.NewMenuItem.Text = "New";
             this.NewMenuItem.Click += new System.EventHandler(this.NewMenuItem_Click);
             // 
             // ClearMenuItem
             // 
             this.ClearMenuItem.Name = "ClearMenuItem";
-            this.ClearMenuItem.Size = new System.Drawing.Size(103, 22);
+            this.ClearMenuItem.Size = new System.Drawing.Size(180, 22);
             this.ClearMenuItem.Text = "Close";
             this.ClearMenuItem.Click += new System.EventHandler(this.ClearMenuItem_Click);
             // 
             // OpenMenuItem
             // 
             this.OpenMenuItem.Name = "OpenMenuItem";
-            this.OpenMenuItem.Size = new System.Drawing.Size(103, 22);
+            this.OpenMenuItem.Size = new System.Drawing.Size(180, 22);
             this.OpenMenuItem.Text = "Open";
             this.OpenMenuItem.Click += new System.EventHandler(this.OpenMenuItem_Click);
             // 
             // SaveMenuItem
             // 
             this.SaveMenuItem.Name = "SaveMenuItem";
-            this.SaveMenuItem.Size = new System.Drawing.Size(103, 22);
+            this.SaveMenuItem.Size = new System.Drawing.Size(180, 22);
             this.SaveMenuItem.Text = "Save";
             this.SaveMenuItem.Click += new System.EventHandler(this.SaveMenuItem_Click);
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(103, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click_1);
             // 
@@ -180,13 +181,15 @@ namespace mapmaker
             this.groupBox1.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.groupBox1.Location = new System.Drawing.Point(820, 36);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(156, 100);
+            this.groupBox1.Size = new System.Drawing.Size(280, 68);
             this.groupBox1.TabIndex = 7;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Mouse";
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.ScreenNameLabel);
+            this.groupBox2.Controls.Add(this.ScreenName);
             this.groupBox2.Controls.Add(this.LevelButton);
             this.groupBox2.Controls.Add(this.screenNumbers);
             this.groupBox2.Controls.Add(this.ScreensUp);
@@ -196,9 +199,9 @@ namespace mapmaker
             this.groupBox2.Controls.Add(this.label7);
             this.groupBox2.Controls.Add(this.label8);
             this.groupBox2.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.groupBox2.Location = new System.Drawing.Point(820, 157);
+            this.groupBox2.Location = new System.Drawing.Point(820, 206);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(156, 169);
+            this.groupBox2.Size = new System.Drawing.Size(280, 289);
             this.groupBox2.TabIndex = 8;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Screen";
@@ -207,7 +210,7 @@ namespace mapmaker
             // 
             this.LevelButton.BackColor = System.Drawing.SystemColors.HighlightText;
             this.LevelButton.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.LevelButton.Location = new System.Drawing.Point(81, 50);
+            this.LevelButton.Location = new System.Drawing.Point(58, 50);
             this.LevelButton.Name = "LevelButton";
             this.LevelButton.Size = new System.Drawing.Size(53, 24);
             this.LevelButton.TabIndex = 9;
@@ -218,7 +221,7 @@ namespace mapmaker
             // screenNumbers
             // 
             this.screenNumbers.FormattingEnabled = true;
-            this.screenNumbers.Location = new System.Drawing.Point(29, 52);
+            this.screenNumbers.Location = new System.Drawing.Point(6, 52);
             this.screenNumbers.Name = "screenNumbers";
             this.screenNumbers.Size = new System.Drawing.Size(42, 21);
             this.screenNumbers.TabIndex = 8;
@@ -230,7 +233,7 @@ namespace mapmaker
             this.ScreensUp.FlatAppearance.BorderSize = 0;
             this.ScreensUp.ForeColor = System.Drawing.SystemColors.ActiveCaption;
             this.ScreensUp.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.ScreensUp.Location = new System.Drawing.Point(90, 88);
+            this.ScreensUp.Location = new System.Drawing.Point(67, 80);
             this.ScreensUp.Name = "ScreensUp";
             this.ScreensUp.Size = new System.Drawing.Size(34, 33);
             this.ScreensUp.TabIndex = 7;
@@ -244,7 +247,7 @@ namespace mapmaker
             this.ScreensDown.FlatAppearance.BorderSize = 0;
             this.ScreensDown.ForeColor = System.Drawing.SystemColors.ControlLight;
             this.ScreensDown.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.ScreensDown.Location = new System.Drawing.Point(33, 88);
+            this.ScreensDown.Location = new System.Drawing.Point(10, 80);
             this.ScreensDown.Margin = new System.Windows.Forms.Padding(1);
             this.ScreensDown.Name = "ScreensDown";
             this.ScreensDown.Size = new System.Drawing.Size(34, 33);
@@ -257,7 +260,7 @@ namespace mapmaker
             this.label5.AutoSize = true;
             this.label5.BackColor = System.Drawing.SystemColors.MenuText;
             this.label5.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.label5.Location = new System.Drawing.Point(87, 133);
+            this.label5.Location = new System.Drawing.Point(63, 119);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(13, 13);
             this.label5.TabIndex = 5;
@@ -267,7 +270,7 @@ namespace mapmaker
             // 
             this.label6.AutoSize = true;
             this.label6.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label6.Location = new System.Drawing.Point(30, 23);
+            this.label6.Location = new System.Drawing.Point(6, 23);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(58, 13);
             this.label6.TabIndex = 2;
@@ -278,7 +281,7 @@ namespace mapmaker
             this.label7.AutoSize = true;
             this.label7.BackColor = System.Drawing.SystemColors.MenuText;
             this.label7.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label7.Location = new System.Drawing.Point(27, 133);
+            this.label7.Location = new System.Drawing.Point(4, 118);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(58, 13);
             this.label7.TabIndex = 4;
@@ -288,7 +291,7 @@ namespace mapmaker
             // 
             this.label8.AutoSize = true;
             this.label8.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label8.Location = new System.Drawing.Point(94, 23);
+            this.label8.Location = new System.Drawing.Point(70, 23);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(13, 13);
             this.label8.TabIndex = 3;
@@ -308,9 +311,9 @@ namespace mapmaker
             this.groupBox3.Controls.Add(this.radioButton2);
             this.groupBox3.Controls.Add(this.radioButton1);
             this.groupBox3.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.groupBox3.Location = new System.Drawing.Point(820, 348);
+            this.groupBox3.Location = new System.Drawing.Point(820, 111);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(156, 86);
+            this.groupBox3.Size = new System.Drawing.Size(280, 86);
             this.groupBox3.TabIndex = 10;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Graphics";
@@ -320,10 +323,10 @@ namespace mapmaker
             this.RectangleDrawing.AutoSize = true;
             this.RectangleDrawing.Location = new System.Drawing.Point(6, 43);
             this.RectangleDrawing.Name = "RectangleDrawing";
-            this.RectangleDrawing.Size = new System.Drawing.Size(116, 17);
+            this.RectangleDrawing.Size = new System.Drawing.Size(148, 17);
             this.RectangleDrawing.TabIndex = 2;
             this.RectangleDrawing.TabStop = true;
-            this.RectangleDrawing.Text = "Rectangle Drawing";
+            this.RectangleDrawing.Text = "Draw Collision Rectangles";
             this.RectangleDrawing.UseVisualStyleBackColor = true;
             this.RectangleDrawing.CheckedChanged += new System.EventHandler(this.RectangleDrawing_CheckedChanged);
             // 
@@ -332,10 +335,10 @@ namespace mapmaker
             this.radioButton2.AutoSize = true;
             this.radioButton2.Location = new System.Drawing.Point(7, 66);
             this.radioButton2.Name = "radioButton2";
-            this.radioButton2.Size = new System.Drawing.Size(83, 17);
+            this.radioButton2.Size = new System.Drawing.Size(87, 17);
             this.radioButton2.TabIndex = 1;
             this.radioButton2.TabStop = true;
-            this.radioButton2.Text = "Enemies etc";
+            this.radioButton2.Text = "Add Enemies";
             this.radioButton2.UseVisualStyleBackColor = true;
             this.radioButton2.CheckedChanged += new System.EventHandler(this.radioButton2_CheckedChanged);
             // 
@@ -344,21 +347,32 @@ namespace mapmaker
             this.radioButton1.AutoSize = true;
             this.radioButton1.Location = new System.Drawing.Point(7, 20);
             this.radioButton1.Name = "radioButton1";
-            this.radioButton1.Size = new System.Drawing.Size(86, 17);
+            this.radioButton1.Size = new System.Drawing.Size(90, 17);
             this.radioButton1.TabIndex = 0;
             this.radioButton1.TabStop = true;
-            this.radioButton1.Text = "Platforms etc";
+            this.radioButton1.Text = "Add Platforms";
             this.radioButton1.UseVisualStyleBackColor = true;
             this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
             // 
             // ScreenName
             // 
             this.ScreenName.AutoSize = true;
-            this.ScreenName.BackColor = System.Drawing.SystemColors.Menu;
-            this.ScreenName.Location = new System.Drawing.Point(355, 6);
+            this.ScreenName.BackColor = System.Drawing.SystemColors.MenuText;
+            this.ScreenName.Location = new System.Drawing.Point(78, 36);
             this.ScreenName.Name = "ScreenName";
-            this.ScreenName.Size = new System.Drawing.Size(0, 13);
+            this.ScreenName.Size = new System.Drawing.Size(13, 13);
             this.ScreenName.TabIndex = 24;
+            this.ScreenName.Text = "..";
+            // 
+            // ScreenNameLabel
+            // 
+            this.ScreenNameLabel.AutoSize = true;
+            this.ScreenNameLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.ScreenNameLabel.Location = new System.Drawing.Point(6, 36);
+            this.ScreenNameLabel.Name = "ScreenNameLabel";
+            this.ScreenNameLabel.Size = new System.Drawing.Size(72, 13);
+            this.ScreenNameLabel.TabIndex = 25;
+            this.ScreenNameLabel.Text = "Screen Name";
             // 
             // MapMaker
             // 
@@ -367,7 +381,6 @@ namespace mapmaker
             this.BackColor = System.Drawing.SystemColors.MenuText;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.ClientSize = new System.Drawing.Size(1184, 722);
-            this.Controls.Add(this.ScreenName);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.groupBox2);
@@ -424,6 +437,7 @@ namespace mapmaker
         private ToolStripMenuItem exitToolStripMenuItem;
         private RadioButton RectangleDrawing;
         private Label ScreenName;
+        private Label ScreenNameLabel;
     }
 }
 
