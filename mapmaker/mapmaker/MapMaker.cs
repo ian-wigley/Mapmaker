@@ -190,7 +190,7 @@ namespace mapmaker
 
 
             if (!m_drawRectangles) return;
-            foreach (var r in m_screens[m_level].RectangleList)//Rectangles)
+            foreach (var r in m_screens[m_level].RectangleList)
                 e.Graphics.DrawRectangle(Pens.Red, r);
 
             if (!dragging) return;
@@ -391,6 +391,7 @@ namespace mapmaker
                     Invalidate();
                     break;
             }
+            UpdateScreenInformation();
         }
 
         private void SaveMenuItem_Click(object sender, EventArgs e)
@@ -415,7 +416,8 @@ namespace mapmaker
         private void LevelButton_Click(object sender, EventArgs e)
         {
             m_level = int.Parse(screenNumbers.SelectedItem.ToString());
-            label8.Text = m_level.ToString();
+            //label8.Text = m_level.ToString();
+            UpdateScreenInformation();
             Invalidate();
         }
 
@@ -472,9 +474,7 @@ namespace mapmaker
             if (m_level > 0)
             {
                 m_level--;
-                label8.Text = m_level.ToString();
-                label8.Text = m_level.ToString();
-                ScreenName.Text = m_screens[m_level].Name;
+                UpdateScreenInformation();
                 Invalidate();
                 return;
             }
@@ -486,8 +486,7 @@ namespace mapmaker
         private void LevelUp(object sender, EventArgs e)
         {
             m_level = (m_level + 1) % m_noOfScreens;
-            label8.Text = m_level.ToString();
-            ScreenName.Text = m_screens[m_level].Name;
+            UpdateScreenInformation();
             Invalidate();
         }
 
@@ -525,5 +524,15 @@ namespace mapmaker
                 ? Rectangle.Empty
                 : Rectangle.FromLTRB(t.DX + left, t.DY + top, t.DX + right, t.DY + bottom);
         }
+
+        private void UpdateScreenInformation()
+        {
+            label8.Text = m_level.ToString();
+            EdibleWallQuantityLable.Text = m_screens[m_level].EdibleWall.Count.ToString();
+            RectangleListQuantityLabel.Text = m_screens[m_level].RectangleList.Count.ToString();
+            ScreenName.Text = m_screens[m_level].Name;
+            TileQuantityLabel.Text = m_screens[m_level].Tiles.Count.ToString();
+        }
+
     }
 }
