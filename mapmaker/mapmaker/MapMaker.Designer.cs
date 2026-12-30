@@ -199,7 +199,7 @@ namespace mapmaker
             this.groupBox2.Controls.Add(this.label7);
             this.groupBox2.Controls.Add(this.label8);
             this.groupBox2.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.groupBox2.Location = new System.Drawing.Point(820, 206);
+            this.groupBox2.Location = new System.Drawing.Point(820, 193);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(280, 289);
             this.groupBox2.TabIndex = 8;
@@ -221,7 +221,7 @@ namespace mapmaker
             // screenNumbers
             // 
             this.screenNumbers.FormattingEnabled = true;
-            this.screenNumbers.Location = new System.Drawing.Point(6, 52);
+            this.screenNumbers.Location = new System.Drawing.Point(8, 52);
             this.screenNumbers.Name = "screenNumbers";
             this.screenNumbers.Size = new System.Drawing.Size(42, 21);
             this.screenNumbers.TabIndex = 8;
@@ -233,7 +233,7 @@ namespace mapmaker
             this.ScreensUp.FlatAppearance.BorderSize = 0;
             this.ScreensUp.ForeColor = System.Drawing.SystemColors.ActiveCaption;
             this.ScreensUp.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.ScreensUp.Location = new System.Drawing.Point(67, 80);
+            this.ScreensUp.Location = new System.Drawing.Point(48, 80);
             this.ScreensUp.Name = "ScreensUp";
             this.ScreensUp.Size = new System.Drawing.Size(34, 33);
             this.ScreensUp.TabIndex = 7;
@@ -247,7 +247,7 @@ namespace mapmaker
             this.ScreensDown.FlatAppearance.BorderSize = 0;
             this.ScreensDown.ForeColor = System.Drawing.SystemColors.ControlLight;
             this.ScreensDown.ImageAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.ScreensDown.Location = new System.Drawing.Point(10, 80);
+            this.ScreensDown.Location = new System.Drawing.Point(8, 80);
             this.ScreensDown.Margin = new System.Windows.Forms.Padding(1);
             this.ScreensDown.Name = "ScreensDown";
             this.ScreensDown.Size = new System.Drawing.Size(34, 33);
@@ -270,7 +270,7 @@ namespace mapmaker
             // 
             this.label6.AutoSize = true;
             this.label6.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label6.Location = new System.Drawing.Point(6, 23);
+            this.label6.Location = new System.Drawing.Point(6, 16);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(58, 13);
             this.label6.TabIndex = 2;
@@ -291,7 +291,7 @@ namespace mapmaker
             // 
             this.label8.AutoSize = true;
             this.label8.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label8.Location = new System.Drawing.Point(70, 23);
+            this.label8.Location = new System.Drawing.Point(70, 16);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(13, 13);
             this.label8.TabIndex = 3;
@@ -313,7 +313,7 @@ namespace mapmaker
             this.groupBox3.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.groupBox3.Location = new System.Drawing.Point(820, 111);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(280, 86);
+            this.groupBox3.Size = new System.Drawing.Size(280, 75);
             this.groupBox3.TabIndex = 10;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Graphics";
@@ -321,7 +321,7 @@ namespace mapmaker
             // RectangleDrawing
             // 
             this.RectangleDrawing.AutoSize = true;
-            this.RectangleDrawing.Location = new System.Drawing.Point(6, 43);
+            this.RectangleDrawing.Location = new System.Drawing.Point(6, 35);
             this.RectangleDrawing.Name = "RectangleDrawing";
             this.RectangleDrawing.Size = new System.Drawing.Size(148, 17);
             this.RectangleDrawing.TabIndex = 2;
@@ -333,7 +333,7 @@ namespace mapmaker
             // radioButton2
             // 
             this.radioButton2.AutoSize = true;
-            this.radioButton2.Location = new System.Drawing.Point(7, 66);
+            this.radioButton2.Location = new System.Drawing.Point(6, 53);
             this.radioButton2.Name = "radioButton2";
             this.radioButton2.Size = new System.Drawing.Size(87, 17);
             this.radioButton2.TabIndex = 1;
@@ -345,7 +345,7 @@ namespace mapmaker
             // radioButton1
             // 
             this.radioButton1.AutoSize = true;
-            this.radioButton1.Location = new System.Drawing.Point(7, 20);
+            this.radioButton1.Location = new System.Drawing.Point(6, 17);
             this.radioButton1.Name = "radioButton1";
             this.radioButton1.Size = new System.Drawing.Size(90, 17);
             this.radioButton1.TabIndex = 0;
@@ -358,7 +358,7 @@ namespace mapmaker
             // 
             this.ScreenName.AutoSize = true;
             this.ScreenName.BackColor = System.Drawing.SystemColors.MenuText;
-            this.ScreenName.Location = new System.Drawing.Point(78, 36);
+            this.ScreenName.Location = new System.Drawing.Point(78, 32);
             this.ScreenName.Name = "ScreenName";
             this.ScreenName.Size = new System.Drawing.Size(13, 13);
             this.ScreenName.TabIndex = 24;
@@ -368,7 +368,7 @@ namespace mapmaker
             // 
             this.ScreenNameLabel.AutoSize = true;
             this.ScreenNameLabel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.ScreenNameLabel.Location = new System.Drawing.Point(6, 36);
+            this.ScreenNameLabel.Location = new System.Drawing.Point(6, 32);
             this.ScreenNameLabel.Name = "ScreenNameLabel";
             this.ScreenNameLabel.Size = new System.Drawing.Size(72, 13);
             this.ScreenNameLabel.TabIndex = 25;
