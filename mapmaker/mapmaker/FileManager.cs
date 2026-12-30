@@ -67,11 +67,9 @@ namespace mapmaker
                     screen.Enemies = data[i].Enemies;
                     screen.Tiles.Clear();
                     screen.InitaliseTiles();
-                    //screen.Rectangles.Clear();
                     screen.RectangleList.Clear();
 
                     foreach (var b in data[i].RectangleList.Where(b => b.right > 0))
-                        //screen.Rectangles.Add(new Rectangle(b.left, b.top, b.right, b.bottom));
                         screen.RectangleList.Add(new Rectangle(b.left, b.top, b.right, b.bottom));
                     
                     // foreach (var b in data[i].RectangleList.Where(b => b.W > 0))
