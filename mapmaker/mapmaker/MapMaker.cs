@@ -68,6 +68,8 @@ namespace mapmaker
         private int m_screenshotStartX;
         private int m_screenshotStartY;
 
+        private TextBox editBox;
+
         public MapMaker()
         {
             Rectangle buttonRect;
@@ -534,7 +536,31 @@ namespace mapmaker
 
         private void EditScreenNameButton_Click(object sender, EventArgs e)
         {
-            // TODO - complete implementation
+            if (editBox == null)
+            {
+                editBox = new TextBox
+                {
+                    Text = ScreenName.Text,
+                    Location = ScreenName.Location,
+                    Width = Math.Max(ScreenName.Width, 100),
+                    Font = ScreenName.Font
+                };
+                ScreenName.Parent.Controls.Add(editBox);
+                editBox.BringToFront();
+                ScreenName.Visible = false;
+                editBox.Focus();
+                editBox.SelectAll();
+                EditScreenNameButton.Text = "Save";
+            }
+            else
+            {
+                ScreenName.Text = editBox.Text;
+                m_screens[m_level].Name = editBox.Text;
+                ScreenName.Visible = true;
+                editBox.Dispose();
+                editBox = null;
+                EditScreenNameButton.Text = "Edit";
+            }
         }
     }
 }
