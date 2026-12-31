@@ -69,6 +69,11 @@ namespace mapmaker
         private int m_screenshotStartY;
 
         private TextBox editBox;
+        private readonly ToolTip m_tileTip = new ToolTip();
+        private readonly Timer m_hoverTimer = new Timer { Interval = 500 };
+        private readonly ContextMenuStrip m_tileMenu = new ContextMenuStrip();
+        private Point m_hoverPoint;
+        private Tile m_menuTile;
 
         public MapMaker()
         {
@@ -148,6 +153,9 @@ namespace mapmaker
 
             // SaveMenuItem.Enabled = false;
             m_fileManager = new FileManager(m_screens, m_numButtonsX, m_standardEnemyTiles, m_standardLevelTiles);
+
+            SetUpTileInfo();
+
         }
 
         private void MapMaker_MouseMove(object sender, MouseEventArgs e)
@@ -212,7 +220,6 @@ namespace mapmaker
                 // right-click deletes a box
                 if (e.Button == MouseButtons.Right)
                 {
-                    // m_screens[m_level].Rectangles.RemoveAll(r => r.Contains(e.Location));
                     m_screens[m_level].RectangleList.RemoveAll(r => r.Contains(e.Location));
                     Invalidate();
                 }
@@ -225,6 +232,11 @@ namespace mapmaker
             }
             else
             {
+                if (e.Button == MouseButtons.Right)
+                {
+                    if (m_cloneBitmap == null) ShowTileMenu(e.Location);
+                    return;
+                }
                 m_screenshotStartX = e.X;
                 m_screenshotStartY = e.Y;
                 if (m_cloneBitmap != null) return;
@@ -242,7 +254,6 @@ namespace mapmaker
                 dragging = false;
 
                 var snapped = Snap(dragRect);
-                //if (!snapped.IsEmpty) m_screens[m_level].Rectangles.Add(snapped);
                 if (!snapped.IsEmpty) m_screens[m_level].RectangleList.Add(snapped);
                 Invalidate();
             }
@@ -556,11 +567,75 @@ namespace mapmaker
             {
                 ScreenName.Text = editBox.Text;
                 m_screens[m_level].Name = editBox.Text;
+                AcceptButton = EditScreenNameButton;
                 ScreenName.Visible = true;
                 editBox.Dispose();
                 editBox = null;
+                AcceptButton = null;
                 EditScreenNameButton.Text = "Edit";
             }
+        }
+
+        private void SetUpTileInfo()
+        {
+            MouseMove += (s, e) =>
+            {
+                if (e.Location == m_hoverPoint) return;
+                m_hoverPoint = e.Location;
+                HideTileTip();
+                m_hoverTimer.Start();
+            };
+            MouseLeave += (s, e) => HideTileTip();
+
+            m_hoverTimer.Tick += (s, e) =>
+            {
+                m_hoverTimer.Stop();
+                var tile = TileAt(m_hoverPoint);
+                if (tile != null && !m_areMoving && !m_tileMenu.Visible)
+                    m_tileTip.Show(Describe(tile), this,
+                        m_hoverPoint.X + 16, m_hoverPoint.Y + 16, 5000);
+            };
+
+            m_tileMenu.Items.Add("Copy tile info", null,
+                (s, e) => Clipboard.SetText(Describe(m_menuTile)));
+            m_tileMenu.Items.Add("Delete tile", null, (s, e) =>
+            {
+                m_menuTile.BitmapTile = null;
+                m_menuTile.TileNumber = 4;
+                Invalidate();
+            });
+            m_tileMenu.Items.Add("Add Tile to Alchiem List", null,
+                (s, e) => Clipboard.SetText(Describe(m_menuTile)));
+        }
+
+        private void HideTileTip()
+        {
+            m_hoverTimer.Stop();
+            m_tileTip.Hide(this);
+        }
+
+        private Tile TileAt(Point p)
+        {
+            if (p.X < 0 || p.Y < 30) return null;
+            int col = p.X / m_tileWidth, row = (p.Y - 30) / m_tileHeight;
+            if (col >= 13 || row >= 10) return null;
+
+            var tile = m_screens[m_level].Tiles[row * 14 + col];
+            return tile.BitmapTile == null ? null : tile;
+        }
+
+        private string Describe(Tile t)
+        {
+            return $"Tile: {t.TileNumber}\n" +
+                   $"Source: {t.SX}, {t.SY} ({t.SW} x {t.SH})\n" +
+                   $"Destination: {t.DX}, {t.DY}";
+        }
+
+        private void ShowTileMenu(Point p)
+        {
+            HideTileTip();
+            m_menuTile = TileAt(p);
+            if (m_menuTile != null) m_tileMenu.Show(this, p);
         }
     }
 }
