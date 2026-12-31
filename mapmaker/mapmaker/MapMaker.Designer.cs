@@ -68,6 +68,8 @@ namespace mapmaker
             this.RectangleDrawing = new System.Windows.Forms.RadioButton();
             this.radioButton2 = new System.Windows.Forms.RadioButton();
             this.radioButton1 = new System.Windows.Forms.RadioButton();
+            this.label8 = new System.Windows.Forms.Label();
+            this.AlchiemListLabel = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -195,6 +197,8 @@ namespace mapmaker
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.label8);
+            this.groupBox2.Controls.Add(this.AlchiemListLabel);
             this.groupBox2.Controls.Add(this.TilesLabel);
             this.groupBox2.Controls.Add(this.TileQuantityLabel);
             this.groupBox2.Controls.Add(this.RectangleListLabel);
@@ -460,6 +464,26 @@ namespace mapmaker
             this.radioButton1.UseVisualStyleBackColor = true;
             this.radioButton1.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
             // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label8.Location = new System.Drawing.Point(6, 151);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(63, 13);
+            this.label8.TabIndex = 34;
+            this.label8.Text = "Alchiem List";
+            // 
+            // AlchiemListLabel
+            // 
+            this.AlchiemListLabel.AutoSize = true;
+            this.AlchiemListLabel.BackColor = System.Drawing.SystemColors.MenuText;
+            this.AlchiemListLabel.Location = new System.Drawing.Point(79, 151);
+            this.AlchiemListLabel.Name = "AlchiemListLabel";
+            this.AlchiemListLabel.Size = new System.Drawing.Size(13, 13);
+            this.AlchiemListLabel.TabIndex = 33;
+            this.AlchiemListLabel.Text = "..";
+            // 
             // MapMaker
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -531,6 +555,8 @@ namespace mapmaker
         private Label RectangleListQuantityLabel;
         private Label TilesLabel;
         private Label TileQuantityLabel;
+        private Label label8;
+        private Label AlchiemListLabel;
     }
 }
 
