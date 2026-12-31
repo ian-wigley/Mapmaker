@@ -284,7 +284,7 @@ namespace mapmaker
             // 
             this.EditScreenNameButton.BackColor = System.Drawing.SystemColors.HighlightText;
             this.EditScreenNameButton.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.EditScreenNameButton.Location = new System.Drawing.Point(221, 90);
+            this.EditScreenNameButton.Location = new System.Drawing.Point(221, 95);
             this.EditScreenNameButton.Name = "EditScreenNameButton";
             this.EditScreenNameButton.Size = new System.Drawing.Size(53, 21);
             this.EditScreenNameButton.TabIndex = 26;
