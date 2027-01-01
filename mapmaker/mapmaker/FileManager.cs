@@ -244,7 +244,7 @@ namespace mapmaker
         {
             try
             {
-                var data = m_screens.Select((screen, i) => screen.ToJsonObject(i)).ToList();
+                var data = m_screens.Select((screen, i) => screen.ToJsonObject()).ToList();
                 File.WriteAllText(fileName, JsonConvert.SerializeObject(data, Formatting.Indented));
             }
             catch (Exception e)
