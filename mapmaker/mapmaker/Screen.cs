@@ -52,19 +52,18 @@ namespace mapmaker
             return tiles;
         }
 
-        public object ToJsonObject(int index)
+        public object ToJsonObject()
         {
             return new
             {
-                //name = $"AboveMoonScreen{index}",
                 name = Name,
                 comment = Comment,
                 screenCounter = ScreenCounter,
                 rectangleList = RectangleList.Select(r => new { left = r.X, top = r.Y, right = r.Width, bottom = r.Height }),
-                //enemies = new[] { new { } },
                 enemies = Enemies,
                 edibleWall = EdibleWall,
-                tiles = BuildTiles()
+                tiles = BuildTiles(),
+                alchiems = new[] { new { } },
             };
         }
     }
