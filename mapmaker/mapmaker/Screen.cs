@@ -23,7 +23,8 @@ namespace mapmaker
         [JsonProperty("rectangleList")] public List<Rectangle> RectangleList { get; set; } = new List<Rectangle>();
         [JsonProperty("edibleWall")] public List<FileManager.EdibleWallData> EdibleWall { get; set;} = new List<FileManager.EdibleWallData>();
         [JsonProperty("enemies")] public List<FileManager.EnemyData> Enemies { get; set; } = new List<FileManager.EnemyData>();
-        
+        [JsonProperty("alchiems")] public List<FileManager.AlchiemData> Alchiems { get; set; } = new List<FileManager.AlchiemData>();
+
         public void InitaliseTiles()
         {
             for (var i = 0; i < 140; i++) Tiles.Add(new Tile(4));
@@ -63,7 +64,7 @@ namespace mapmaker
                 enemies = Enemies,
                 edibleWall = EdibleWall,
                 tiles = BuildTiles(),
-                alchiems = new[] { new { } },
+                alchiems = Alchiems,
             };
         }
     }
