@@ -543,6 +543,7 @@ namespace mapmaker
             RectangleListQuantityLabel.Text = m_screens[m_level].RectangleList.Count.ToString();
             ScreenName.Text = m_screens[m_level].Name;
             TileQuantityLabel.Text = m_screens[m_level].Tiles.Count.ToString();
+            AlchiemListLabel.Text = m_screens[m_level].Alchiems.Count.ToString();
         }
 
         private void EditScreenNameButton_Click(object sender, EventArgs e)
@@ -604,8 +605,16 @@ namespace mapmaker
                 m_menuTile.TileNumber = 4;
                 Invalidate();
             });
-            m_tileMenu.Items.Add("Add Tile to Alchiem List", null,
-                (s, e) => Clipboard.SetText(Describe(m_menuTile)));
+            m_tileMenu.Items.Add("Add Tile to Alchiem List", null, (s, e) => 
+            {
+                var tile = TileAt(m_hoverPoint);
+                var alchiem = new FileManager.AlchiemData
+                {
+                    Colour = "Blue",
+                    Type = "Master"
+                };
+                m_screens[m_level].Alchiems.Add(alchiem);
+            });
         }
 
         private void HideTileTip()
