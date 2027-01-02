@@ -14,9 +14,9 @@ namespace mapmaker
         private const int mTileWidth = 62;
         private const int mTileHeight = 49;
         private readonly Bitmap m_enemyBitmap;
+        private readonly Bitmap m_standardLevelTiles;
         private readonly int m_numOfEditorButtons;
         private readonly List<Screen> m_screens;
-        private readonly Bitmap m_standardLevelTiles;
         private Rectangle m_cloneRect = new Rectangle(0, 0, 62, 49);
 
         public FileManager(List<Screen> screens, int numButtons, Bitmap enemyBitmap, Bitmap standardLevelTiles)
@@ -68,13 +68,14 @@ namespace mapmaker
                     screen.Tiles.Clear();
                     screen.InitaliseTiles();
                     screen.RectangleList.Clear();
+                    screen.Alchiems.Clear();
+                    if (data[i].Alchiems != null) { 
+                        screen.Alchiems = data[i].Alchiems;
+                    }
 
                     foreach (var b in data[i].RectangleList.Where(b => b.right > 0))
                         screen.RectangleList.Add(new Rectangle(b.left, b.top, b.right, b.bottom));
                     
-                    // foreach (var b in data[i].RectangleList.Where(b => b.W > 0))
-                    //     screen.Rectangles.Add(new Rectangle(b.X, b.Y, b.W, b.H));
-
                     foreach (var d in data[i].Tiles)
                     {
                         // {} placeholder
@@ -279,7 +280,17 @@ namespace mapmaker
             public int y;
             public int speed;
         }
- 
+
+        public class AlchiemData
+        {
+            public string Type;
+            public string Colour;
+            public int left;
+            public int top;
+            public int right;
+            public int bottom;
+        }
+
         private class TileData
         {
             public int? Id;
@@ -302,6 +313,7 @@ namespace mapmaker
             public List<TileData> Tiles;
             public List<EdibleWallData> EdibleWall;
             public List<EnemyData> Enemies;
+            public List<AlchiemData> Alchiems;
         }
     }
 }
